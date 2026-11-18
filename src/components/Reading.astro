@@ -60,6 +60,33 @@ const { image } = Astro.props;
 		line-height: 1.5;
 	}
 
+	/* Tables written in Markdown, such as a game's payoff grid. Bold text in a cell marks the
+	   answer, such as the equilibrium, as a pill so it stands out at a glance. */
+	.reading :global(table) {
+		border-collapse: collapse;
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+	}
+
+	.reading :global(th),
+	.reading :global(td) {
+		padding: var(--space-tiny) var(--space-small);
+		border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	}
+
+	.reading :global(th) {
+		font-weight: 700;
+		background: color-mix(in srgb, currentColor 8%, transparent);
+	}
+
+	/* The first column holds row labels, where bold is just a label, not an answer. */
+	.reading :global(td:not(:first-child) strong) {
+		padding: 0.1em 0.6em;
+		border-radius: 999px;
+		background: var(--colour-accent);
+		color: var(--colour-on-accent);
+	}
+
 	.reading :global(blockquote) {
 		margin: 0;
 		padding-left: 1em;

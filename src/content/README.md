@@ -274,6 +274,17 @@ image:
 
 `alt` is for screen readers and describes what the image shows. `caption` is for everyone, and can be left out.
 
+## Add a table
+
+Write it in the Markdown table style, anywhere in a post, project or chapter. Making a number bold in any column but the first gives it an orange pill, to mark the answer, such as a game's equilibrium. Bold in the first column is just a row label.
+
+```text
+| SpaceX ↓ · CASC → | Medium | High |
+| --- | --- | --- |
+| **Medium** | 8, 8 | 3, 10 |
+| **High** | 10, 3 | **5, 5** |
+```
+
 ## Check and publish
 
 Open the project in VS Code with File then Open Folder, choosing `personal-site`, because the commands only work from that folder. Then open a terminal with Terminal then New Terminal. Its prompt should end in `personal-site`; if it does not, run `cd C:\Users\kumar\Projects\personal-site`. Run each command on its own.
