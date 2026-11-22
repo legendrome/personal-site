@@ -190,6 +190,18 @@ Every lasting choice and why. Newest at the bottom. Before changing anything cov
 
 **The test address is turned off, and www sends visitors to sujithbandaru.com.** Two copies of the site at two addresses split search results and link previews, so the site now lives at one address. The test address (personal-site.bsujith-pro.workers.dev) is off through `"workers_dev": false` in `wrangler.jsonc` rather than the Cloudflare dashboard, because each deploy otherwise switches it back on. It is off rather than redirected, because a redirect would need Worker code, and the site deliberately has none. Branch preview links are a separate setting and keep working. www and the switch from plain http to https live in the Cloudflare dashboard, not the repo: a proxied www record, the "Redirect from WWW to root" rule and "Always Use HTTPS".
 
+## 2026-11-22: motion and a design brief
+
+**Design work has a yardstick: curious, grounded, promising, with warmth.** Changes borrowed one at a time from other sites drift into a collection of nice ideas, so each design choice is now judged against these four words and the two readers (a recruiter skimming, and friends and strangers who wander). The brief and the audit made against it are in Sujith's vault (Website/Design brief), because they are working notes; lasting choices still come here.
+
+**Orange means "act here" or "you are here", and nothing else.** This sharpens the 2026-11-16 accent entry. The site already follows the "two soft colours, one loud" principle (sky and deep water, then buoy orange), and the loud colour only works while it is rare, so this one test decides any new use of orange.
+
+**Things move with the scroll, gently, in plain CSS.** On the Journey page each chapter drifts up and comes into focus as it reaches you, and in chapters and posts headings settle into place, number first, then heading, then line. Both are scroll-driven animations (`animation-timeline: view()`), so they move only as fast as the reader scrolls and need no JavaScript or library. Browsers without the feature, and visitors who ask for less motion, see everything in place. A version that made the home page's jellyfish and snow move at different speeds while scrolling was tried and dropped: it was too subtle to notice, and motion nobody notices is only code to maintain. The rays were left alone, because they are drawn on exact lines from the sun and only show on the first screen or so.
+
+**Marine snow is separate specks, placed at random when the site is built.** It was two tiled patterns sliding down together, which looked evenly spaced and mechanical. Now 120 specks each get a random place, size, brightness, fall speed and sway, with bigger clumps sinking faster, and CSS animates each one. Randomness at build time gives most of the life of a live particle animation without running JavaScript in the visitor's browser. The numbers to tune sit at the top of `src/components/DiveScenery.astro`.
+
+**Short pages fill the screen with water, and the footer gap is smaller.** Writing, with one post, was shorter than the screen, so a strip of bare page showed under the footer. Pages that open under water now stretch to at least the screen's height, with the spare space above the footer (the usual "sticky footer" pattern, rather than pinning the footer, which would cover text on long pages). The space under the footer is halved, to match the space above it.
+
 ## Open questions
 
 **Domain.** “2026-11-03 - Registered sujithbandaru.com at Cloudflare, auto-renew on.”

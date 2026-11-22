@@ -6,7 +6,7 @@ Each phase ends with a hand test: one change made by Sujith with no AI, followin
 
 ## Design pass (approved 2026-11-16)
 
-Done and live: the redesign was built on the `redesign` branch (in its own folder, `C:\Users\kumar\Projects\personal-site-redesign`) and merged into `main` and pushed on 2026-11-16. New work goes on `main` again.
+Done and live: the redesign was built on the `redesign` branch (in its own folder, `C:\Users\kumar\Projects\personal-site-redesign`) and merged into `main` and pushed on 2026-11-16. Design changes still go on that branch first, as mocks, and are merged and pushed in batches once Sujith is happy with them; small fixes go straight on `main`.
 
 A senior audit found the theme works but a recruiter cannot tell who Sujith is or how to reach him in the first seconds. Direction chosen: "Deeper dive", which keeps the ocean, Unbounded and Karla, and adds buoy orange for the main action. Five phases, each shown to Sujith before the next:
 
@@ -152,3 +152,4 @@ Sujith wants these once the first version is done, so they are not part of it.
 2026-11-16 - The test address is turned off through `"workers_dev": false` in `wrangler.jsonc`, which takes effect on the next push. See `docs/DECISIONS.md`. Cloudflare skipped the build for that push for unknown reasons, but built the next one, and the test address now answers 404.
 2026-11-16 - Hyderabad's video panel shows a still of Sujith at 42:15 (his screenshot, the name list kept in at his request), with the label moved under the panel as a faded caption. Videos take an optional `poster`. Pushed and live.
 2026-11-18 - A post on the EPP capstone (satellite congestion) is under way: Sujith writes it himself in a separate chat, with Claude as research guide and editor; brief, interview, research and handover are in his vault under `Website/Work/`. Markdown tables are now styled, with bold marking an equilibrium, for the payoff tables. Next: bring the finished draft back here to build, fact-check and publish.
+2026-11-22 - Motion and tidying pushed: chapters drift in on the Journey page, headings settle in chapters and posts, marine snow is random specks, short pages fill the screen, smaller gap under the footer. A design brief (curious, grounded, promising, with warmth) and an eight-point audit against it are in his vault at Website/Design brief. Next: the audit's quick wins (tighter home page spacing, no orange on the glance list), on the redesign branch.
