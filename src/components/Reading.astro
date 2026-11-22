@@ -263,4 +263,44 @@ const { image } = Astro.props;
 		.reading :global(.b4) { transform: translateY(-5.2rem); }
 		.reading :global(.b5) { transform: translateY(-3.4rem); }
 	}
+
+	/* Headings settle into place a beat after they come into view, sinking gently the way
+	   something does when it stops in water. A lesson's number lands first, then its heading,
+	   then its big line. Tied to scroll, so it moves only as the reader does; browsers without
+	   scroll-driven animation, and people who asked for less motion, see them already in place. */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.reading :global(h2),
+			.reading :global(.lesson-number),
+			.reading :global(.lesson-line) {
+				/* Written as separate properties on purpose: the build's minifier would otherwise
+				   fold them into one "animation" line that browsers reject with a timeline in it. */
+				animation-name: heading-settle;
+				animation-timing-function: ease-out;
+				animation-fill-mode: both;
+				animation-timeline: view();
+				animation-range: entry 40% cover 30%;
+			}
+
+			.reading :global(.lesson-head h2) {
+				animation-range: entry 60% cover 35%;
+			}
+
+			.reading :global(.lesson-line) {
+				animation-range: entry 50% cover 40%;
+			}
+
+			@keyframes heading-settle {
+				from {
+					opacity: 0;
+					translate: 0 -1.25rem;
+				}
+
+				to {
+					opacity: 1;
+					translate: 0 0;
+				}
+			}
+		}
+	}
 </style>

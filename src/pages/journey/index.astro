@@ -113,4 +113,41 @@ const chapters = await getChapters();
 			align-content: center;
 		}
 	}
+
+	/* Each chapter drifts up out of the murk as it comes into view, like something met on the
+	   way down, and the line under the title follows a moment behind. Tied to scroll, not a
+	   timer, so it moves only as fast as the reader does. Browsers without scroll-driven
+	   animation, and people who asked for less motion, see the chapters as they are. */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.chapter > * {
+				/* Written as separate properties on purpose: the build's minifier would otherwise
+				   fold them into one "animation" line that browsers reject with a timeline in it. */
+				animation-name: surface-up;
+				animation-timing-function: ease-out;
+				animation-fill-mode: both;
+				animation-timeline: view();
+				animation-range: entry 10% cover 30%;
+			}
+
+			/* The years and line arrive a step after the title, so the eye reads them in order. */
+			.chapter > :not(h2) {
+				animation-range: entry 25% cover 35%;
+			}
+
+			@keyframes surface-up {
+				from {
+					opacity: 0;
+					translate: 0 2.5rem;
+					filter: blur(4px);
+				}
+
+				to {
+					opacity: 1;
+					translate: 0 0;
+					filter: blur(0);
+				}
+			}
+		}
+	}
 </style>
