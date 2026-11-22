@@ -331,6 +331,16 @@ const address = new URL(Astro.url.pathname, Astro.site).href;
 	.sea.no-sky {
 		margin-top: 0;
 		padding-top: var(--header-height);
+		/* A short page, like Writing with one post, still fills the screen with water, and the
+		   footer rests at the bottom instead of a strip of bare page showing under it. */
+		box-sizing: border-box;
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.sea.no-sky main {
+		flex-grow: 1;
 	}
 
 	/* Off screen until a keyboard user tabs to it, as the first thing on every page. It sits
@@ -362,7 +372,9 @@ const address = new URL(Astro.url.pathname, Astro.site).href;
 		position: relative;
 		display: grid;
 		gap: var(--space-large);
-		padding-block: var(--space-large) var(--space-huge);
+		/* The same space below as above: enough that the links do not sit on the screen's
+		   edge, without a band of empty water under them on pages with no sea floor. */
+		padding-block: var(--space-large);
 	}
 
 	footer a {
