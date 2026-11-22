@@ -360,7 +360,8 @@ const latestPost = (await getPosts())[0];
 
 	.glance li {
 		padding-left: var(--space-small);
-		border-left: var(--line-thin) solid var(--colour-accent);
+		/* Rope, not orange: orange means "act here" or "you are here", and these are facts. */
+		border-left: var(--line-thin) solid var(--colour-rope);
 		line-height: 1.4;
 	}
 
@@ -383,8 +384,10 @@ const latestPost = (await getPosts())[0];
 		}
 	}
 
+	/* Half the big space above and below each zone, so the gap between two zones is one big
+	   space: enough to feel calm, without most of a laptop screen of bare water between them. */
 	.section {
-		padding-block: var(--space-huge);
+		padding-block: var(--space-large);
 	}
 
 	.zone {
