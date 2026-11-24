@@ -242,7 +242,7 @@ One or two sentences about what you did.
 
 To set the order, add `finished` with when it ended, such as `finished: "2025-08"` or just `finished: "2025"` (keep the quotes). Things are listed most recently finished first, on About and in the proof cards, because a role counts once it is done. Leave `finished` out while something is still going; it then sorts by its start `date`.
 
-To make a role one of the proof cards on the home page and Work, add two lines to its frontmatter. Keep it to about four, because a pitch with ten highlights has none:
+To make a role one of the proof cards, add two lines to its frontmatter. Work shows every card, and the home page shows only the three most recently finished, as a taste. Keep it to about six, because a pitch with ten highlights has none:
 
 ```markdown
 featured: true

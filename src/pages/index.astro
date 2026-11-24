@@ -28,7 +28,9 @@ import {
 const { data: site } = await getEntry('site', 'site');
 const chapters = await getChapters();
 const projects = (await getProjects()).filter((project) => project.data.featured);
-const proof = await getFeaturedExperience();
+// The home page gives a taste: the three most recently finished cards. Work shows them all,
+// so the two pages are not the same list twice.
+const proof = (await getFeaturedExperience()).slice(0, 3);
 const { data: about } = await getEntry('about', 'about');
 // The university comes from the degree's own file, so it is written in one place.
 const degree = await getEntry('experience', 'warwick-degree');
