@@ -1,11 +1,17 @@
 ---
 // One page per chapter with a full write-up. A chapter with only its one line gets no
 // page, so nothing links to an empty one.
+//
+// The life at the top of each page changes with depth, chapter by chapter: sunlight at the
+// first, fading as the chapters go deeper, and the first glowing specks of marine snow
+// appearing in the later ones. It stays around the title, so nothing moves beside the writing.
 import { getEntry, render } from 'astro:content';
 import ArrowRow from '../../components/ArrowRow.astro';
 import LessonHeadings from '../../components/LessonHeadings.astro';
+import MarineSnow from '../../components/MarineSnow.astro';
 import PageHead from '../../components/PageHead.astro';
 import Reading from '../../components/Reading.astro';
+import SunRays from '../../components/SunRays.astro';
 import VideoMoment from '../../components/VideoMoment.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { chapterMidWater, chapterWater, getChapters, getProof, hasFullChapter } from '../../lib/content';
@@ -30,6 +36,14 @@ const written = chapters.filter(hasFullChapter);
 const position = written.findIndex(({ id }) => id === chapter.id);
 const previous = written[position - 1];
 const next = written[position + 1];
+
+// How far down the journey this chapter is, from 0 at the first to 1 at the last. Worked out
+// from position rather than names, so a new chapter gets the right light by itself.
+const down = chapters.length > 1 ? index / (chapters.length - 1) : 0;
+// Sunlight fades out by about two thirds of the way down.
+const sunlight = Math.max(0, 1 - down * 1.5);
+// Snow starts a little before halfway and thickens to 25 specks at the last chapter.
+const specks = Math.round(Math.max(0, (down - 0.4) / 0.6) * 25);
 ---
 
 <BaseLayout
@@ -38,11 +52,15 @@ const next = written[position + 1];
 	opening="water"
 	water={chapterWater(index, chapters.length)}
 >
-	<PageHead
-		title={chapter.data.title}
-		intro={chapter.data.line}
-		back={{ href: '/journey', label: site.journeyTitle }}
-	/>
+	{sunlight > 0 && <SunRays slot="underwater" strength={sunlight} reach="22rem" ripple={false} />}
+	<div class="head">
+		{specks > 0 && <MarineSnow count={specks} />}
+		<PageHead
+			title={chapter.data.title}
+			intro={chapter.data.line}
+			back={{ href: '/journey', label: site.journeyTitle }}
+		/>
+	</div>
 
 	<div class="body" style={`--lesson-water: ${chapterMidWater(index, chapters.length)}`}>
 		<Reading image={chapter.data.image}>
@@ -90,6 +108,18 @@ const next = written[position + 1];
 </BaseLayout>
 
 <style>
+	/* The snow fills the whole width from the top of the page down to the end of the title,
+	   the same as on a post. */
+	.head {
+		position: relative;
+	}
+
+	.head :global(.snow) {
+		top: calc(var(--header-height) * -1);
+		left: calc(var(--page-gutter) * -1);
+		right: calc(var(--page-gutter) * -1);
+	}
+
 	.body {
 		display: grid;
 		grid-template-columns: minmax(0, var(--line-length)) minmax(0, 14em);
