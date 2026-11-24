@@ -3,10 +3,12 @@
 // It runs: who he is (the writing in about.md, beside his photo and languages), then what
 // he has done, chapter by chapter, newest first, then what he does off the clock. The
 // experience comes before the interests because it is what most visitors came for.
+// A single cloud drifts in the open sky beside the title.
 import { getEntry, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.webp';
 import ChapterTimeline from '../components/ChapterTimeline.astro';
+import Cloud from '../components/Cloud.astro';
 import PageHead from '../components/PageHead.astro';
 import Reading from '../components/Reading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -23,6 +25,7 @@ const page = about.data;
 	opening="deck"
 	water="var(--water-deck)"
 >
+	<Cloud slot="at-waterline" />
 	<Fragment slot="surface">
 		<PageHead title={page.title} intro={page.description} labelled />
 		<div class="about">
@@ -74,6 +77,21 @@ const page = about.data;
 </BaseLayout>
 
 <style>
+	/* In the open sky above the end of the title, behind everything else. On a phone the
+	   title fills the width, so there is no open sky for it. */
+	:global(.surface > .cloud) {
+		position: absolute;
+		z-index: -1;
+		top: var(--header-height);
+		right: 10%;
+	}
+
+	@media (width < 48em) {
+		:global(.surface > .cloud) {
+			display: none;
+		}
+	}
+
 	.about {
 		display: grid;
 		gap: var(--space-huge);

@@ -1,0 +1,34 @@
+---
+// One soft cloud drifting slowly across the sky, on About, the one page that stays above
+// the water. The page decides where it sits by styling the "cloud" class. Screen readers
+// skip it, and with reduced motion it stays where it is.
+---
+
+<svg class="cloud" viewBox="0 0 160 60" aria-hidden="true">
+	<path d="M24 52 C 8 52, 4 36, 18 32 C 16 18, 36 12, 46 22 C 52 6, 80 4, 88 20 C 100 10, 122 14, 122 30 C 140 28, 152 40, 144 52 Z"></path>
+</svg>
+
+<style>
+	.cloud {
+		width: clamp(7rem, 12vw, 11rem);
+		pointer-events: none;
+	}
+
+	/* The sunlight colour, pale on the pale sky, so it reads as weather, not as a shape to look at. */
+	.cloud path {
+		fill: var(--colour-sunlight);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* Very slow, so it only shows if you stop and look: about a minute each way. */
+		.cloud {
+			animation: drift 60s ease-in-out infinite alternate;
+		}
+
+		@keyframes drift {
+			to {
+				translate: -5rem 0;
+			}
+		}
+	}
+</style>
