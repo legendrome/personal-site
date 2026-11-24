@@ -1,7 +1,9 @@
 ---
+// One page per project, in sunlit water like Work, with the same sunlight at the top.
 import { getEntry, render } from 'astro:content';
 import PageHead from '../../components/PageHead.astro';
 import Reading from '../../components/Reading.astro';
+import SunRays from '../../components/SunRays.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, getProjects } from '../../lib/content';
 
@@ -21,6 +23,7 @@ const { Content } = await render(project);
 	opening="water"
 	water="var(--water-sunlit)"
 >
+	<SunRays slot="underwater" />
 	<PageHead
 		title={project.data.title}
 		intro={project.data.summary}

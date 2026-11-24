@@ -1,11 +1,13 @@
 ---
 // Work is the showcase: the strongest roles as proof cards, then the projects. A role
 // becomes a card with "featured: true" in its file in src/content/experience/, and a
-// project is a file in src/content/projects/.
+// project is a file in src/content/projects/. Work sits in the sunlit zone, so sunlight
+// slants down through the top of the page.
 import { getEntry } from 'astro:content';
 import ArrowRow from '../../components/ArrowRow.astro';
 import PageHead from '../../components/PageHead.astro';
 import ProofCard from '../../components/ProofCard.astro';
+import SunRays from '../../components/SunRays.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getFeaturedExperience, getProjects } from '../../lib/content';
 
@@ -20,6 +22,7 @@ const projects = await getProjects();
 	opening="water"
 	water="var(--water-sunlit)"
 >
+	<SunRays slot="underwater" />
 	<PageHead title={site.workTitle} intro={site.workIntro} labelled />
 
 	<section class="part">

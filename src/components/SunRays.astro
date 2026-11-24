@@ -1,0 +1,144 @@
+---
+// Sunlight coming down through the top of the water at a slant, from the sun off to the
+// top right, with a faint ripple where the light catches the surface. Used near the top of
+// pages in sunlit water (Work and each project) and, fainter, at the top of the shallower
+// journey chapters. It stays in the top part of the page, so nothing moves beside the text
+// further down. Behind the text, screen readers skip it, and with reduced motion it holds still.
+//
+// The home page draws its own rays (DiveScenery.astro), lined up with the sun in its sky.
+// Inner pages have no sky, so these are simpler: the same four rays from src/lib/sunrays.ts,
+// slanting the same way, each fading out at its own depth.
+import { sunrays } from '../lib/sunrays';
+
+interface Props {
+	// How bright, from 0 to 1. 1 is the sunlit zone; deeper pages pass less.
+	strength?: number;
+	// How far down the page the light reaches, such as "32rem".
+	reach?: string;
+	// Whether to draw the ripple of light along the top. Only near the surface.
+	ripple?: boolean;
+}
+
+const { strength = 1, reach = '32rem', ripple = true } = Astro.props;
+
+// In a box 100 wide and 100 tall: each ray enters at the top a little to the right of where
+// it is at the bottom, which gives the slant, and stops at its own depth.
+const slant = 18;
+const rays = sunrays.map(([left, right, depth]) =>
+	[
+		[left + slant, 0],
+		[right + slant, 0],
+		[right + slant * (1 - depth / 100), depth],
+		[left + slant * (1 - depth / 100), depth],
+	]
+		.map((point) => point.join(','))
+		.join(' '),
+);
+---
+
+<div class="sunlight" style={`--strength: ${strength}; --reach: ${reach}`} aria-hidden="true">
+	<svg class="rays" viewBox="0 0 100 100" preserveAspectRatio="none">
+		<defs>
+			{/* Each ray fades over its own length, so each one ends softly at its own depth. */}
+			<linearGradient id="sun-ray-fade" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" class="ray-start"></stop>
+				<stop offset="1" class="ray-end"></stop>
+			</linearGradient>
+		</defs>
+		{rays.map((points) => <polygon points={points} fill="url(#sun-ray-fade)" />)}
+	</svg>
+	{
+		ripple && (
+			<svg class="ripple" viewBox="0 0 200 12" preserveAspectRatio="none">
+				{/* Twice as wide as the screen and repeating halfway, so sliding it left by half
+				    loops without a jump. */}
+				<path d="M0 5 Q 6.25 1, 12.5 5 T 25 5 T 37.5 5 T 50 5 T 62.5 5 T 75 5 T 87.5 5 T 100 5 T 112.5 5 T 125 5 T 137.5 5 T 150 5 T 162.5 5 T 175 5 T 187.5 5 T 200 5" />
+				<path d="M0 9 Q 5.0 6, 10 9 T 20 9 T 30 9 T 40 9 T 50 9 T 60 9 T 70 9 T 80 9 T 90 9 T 100 9 T 110 9 T 120 9 T 130 9 T 140 9 T 150 9 T 160 9 T 170 9 T 180 9 T 190 9 T 200 9" />
+			</svg>
+		)
+	}
+</div>
+
+<style>
+	/* The top of the page, behind the text and in front of the water. */
+	.sunlight {
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: var(--reach);
+		overflow: hidden;
+		pointer-events: none;
+		opacity: var(--strength);
+	}
+
+	.rays {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		/* As faint as the home page's rays: any brighter would lift the water behind small
+		   text below the 4.5:1 contrast it needs. */
+		opacity: 0.1;
+	}
+
+	.ray-start {
+		stop-color: var(--colour-sunlight);
+	}
+
+	.ray-end {
+		stop-color: var(--colour-sunlight);
+		stop-opacity: 0;
+	}
+
+	/* Two thin wavy lines of light just under the header, where the surface would be. */
+	.ripple {
+		position: absolute;
+		top: calc(var(--header-height) + var(--space-tiny));
+		left: 0;
+		width: 200%;
+		height: 1.5rem;
+		opacity: 0.18;
+	}
+
+	.ripple path {
+		fill: none;
+		stroke: var(--colour-sunlight);
+		stroke-width: 1.5;
+		vector-effect: non-scaling-stroke;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* The same timing as the home page's rays, brightening and dimming out of step. */
+		.rays polygon {
+			animation: shimmer 8s ease-in-out infinite alternate;
+		}
+
+		.rays polygon:nth-child(2n) {
+			animation-duration: 11s;
+			animation-delay: -4s;
+		}
+
+		/* The ripple slides slowly sideways, like light on a gently moving surface. */
+		.ripple {
+			animation: ripple 40s linear infinite;
+		}
+
+		@keyframes shimmer {
+			from {
+				opacity: 0.5;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
+
+		@keyframes ripple {
+			to {
+				translate: -50% 0;
+			}
+		}
+	}
+</style>
