@@ -1,33 +1,11 @@
 ---
 // Life in the water on the way down the home page: the sun's rays carrying on below the
 // waves and fading out at different depths within the sunlit zone, a jellyfish glowing in the dark
-// middle, and "marine snow", the specks that drift down through the deep ocean, lower
-// still. It sits behind the text and screen readers skip it. With reduced motion
+// middle, and marine snow (MarineSnow.astro), the specks that drift down through the deep
+// ocean, lower still. It sits behind the text and screen readers skip it. With reduced motion
 // everything stays, still.
 import { sunrays } from '../lib/sunrays';
-
-// Marine snow: each speck gets its own place, size, brightness, fall speed and sway,
-// picked at random when the site is built, so they fall unevenly like the real thing
-// instead of as one tiled sheet. The layout changes on every build, which nobody will notice.
-// The numbers to tune are here: how many specks, and the ranges each one is picked from.
-const SPECKS = 120;
-// Rounded to two decimals, which is plenty and keeps the page's HTML short.
-const round = (value: number) => Math.round(value * 100) / 100;
-const between = (low: number, high: number) => round(low + Math.random() * (high - low));
-const specks = Array.from({ length: SPECKS }, () => {
-	// Cubing the random number makes most specks small and only a few big clumps.
-	const size = round(1 + Math.random() ** 3 * 3); // 1px to 4px across
-	return {
-		x: between(0, 100), // % across
-		start: between(0, 100), // % down, where it sits if motion is off
-		size,
-		glow: between(0.55, 1), // how bright
-		// Bigger clumps sink faster, as real ones do: about 40 to 130 seconds to fall the whole way.
-		fall: round(between(90, 130) / (0.6 + size * 0.4)),
-		sway: between(4, 18) * (Math.random() < 0.5 ? -1 : 1), // px side to side
-		swayTime: between(5, 12), // seconds per wobble
-	};
-});
+import MarineSnow from './MarineSnow.astro';
 ---
 
 <div class="scenery" aria-hidden="true">
@@ -48,18 +26,7 @@ const specks = Array.from({ length: SPECKS }, () => {
 		<path class="tentacles" d="M18 44 C 14 70, 24 90, 16 120 M30 46 C 28 76, 36 96, 30 132 M44 46 C 46 74, 38 98, 44 128 M58 44 C 62 72, 54 92, 62 118"></path>
 	</svg>
 
-	<div class="snow">
-		{
-			specks.map((speck) => (
-				<span
-					class="speck"
-					style={`--x: ${speck.x}%; --start: ${speck.start}; --size: ${speck.size}px; --glow: ${speck.glow}; --fall: ${speck.fall}s; --sway: ${speck.sway}px; --sway-time: ${speck.swayTime}s`}
-				>
-					<i />
-				</span>
-			))
-		}
-	</div>
+	<MarineSnow count={120} top="62%" />
 </div>
 
 <script>
@@ -200,41 +167,6 @@ const specks = Array.from({ length: SPECKS }, () => {
 		stroke-linecap: round;
 	}
 
-	/* Marine snow: the area the specks fall through. It is a size container, so each speck
-	   can fall exactly its full height (100cqh) however long the page is, and it fades in at
-	   the top and out at the bottom, so specks never pop in or out. */
-	.snow {
-		position: absolute;
-		top: 62%;
-		bottom: 0;
-		left: 0;
-		right: 0;
-		container-type: size;
-		mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
-		opacity: 0.85;
-	}
-
-	/* Each speck starts where the build placed it, so with motion off the snow is a still,
-	   uneven scatter. The outer span falls; the inner dot sways and glows, so the two
-	   movements add up. */
-	.speck {
-		position: absolute;
-		top: 0;
-		left: var(--x);
-		translate: 0 calc(var(--start) * 1cqh);
-	}
-
-	.speck i {
-		display: block;
-		width: var(--size);
-		height: var(--size);
-		border-radius: 50%;
-		background: var(--colour-glow);
-		opacity: var(--glow);
-		/* A soft edge, so the bigger clumps read as fluff rather than hard dots. */
-		box-shadow: 0 0 calc(var(--size) * 1.5) var(--colour-glow);
-	}
-
 	/* On a phone there is no spare space beside the text, so the jellyfish stays out. */
 	@media (width < 48em) {
 		.jelly {
@@ -260,17 +192,6 @@ const specks = Array.from({ length: SPECKS }, () => {
 			animation: bob 7s ease-in-out infinite;
 		}
 
-		/* Each speck falls at its own speed, starting partway down its fall (the negative
-		   delay) so the snow is already scattered when the page opens, not starting in a row. */
-		.speck {
-			animation: fall var(--fall) linear infinite;
-			animation-delay: calc(var(--fall) * var(--start) / -100);
-		}
-
-		.speck i {
-			animation: drift var(--sway-time) ease-in-out infinite alternate;
-		}
-
 		@keyframes shimmer {
 			from {
 				opacity: 0.5;
@@ -294,28 +215,6 @@ const specks = Array.from({ length: SPECKS }, () => {
 
 			60% {
 				transform: translateY(-0.5rem) scaleY(1.03);
-			}
-		}
-
-		@keyframes fall {
-			from {
-				translate: 0 0;
-			}
-
-			to {
-				translate: 0 100cqh;
-			}
-		}
-
-		/* Pushed side to side by the water, dimming a little on the way. */
-		@keyframes drift {
-			from {
-				transform: translateX(calc(var(--sway) * -1));
-			}
-
-			to {
-				transform: translateX(var(--sway));
-				opacity: calc(var(--glow) * 0.6);
 			}
 		}
 	}

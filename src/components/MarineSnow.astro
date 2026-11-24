@@ -1,0 +1,124 @@
+---
+// Marine snow, the specks that drift down through the deep ocean. Used on the home page's
+// way down (inside DiveScenery.astro) and on the pages in midnight water, such as Writing.
+// It sits behind the text, screen readers skip it, and with reduced motion it stays still.
+//
+// Each speck gets its own place, size, brightness, fall speed and sway, picked at random
+// when the site is built, so they fall unevenly like the real thing instead of as one tiled
+// sheet. The layout changes on every build, which nobody will notice. The ranges each speck
+// is picked from are below; how many specks, and where the snow starts, are set by the page.
+interface Props {
+	// How many specks. More for a long stretch of water, fewer for a short page.
+	count?: number;
+	// How far down its area the snow starts, such as "62%". The rest above stays clear.
+	top?: string;
+}
+
+const { count = 120, top = '0%' } = Astro.props;
+
+// Rounded to two decimals, which is plenty and keeps the page's HTML short.
+const round = (value: number) => Math.round(value * 100) / 100;
+const between = (low: number, high: number) => round(low + Math.random() * (high - low));
+const specks = Array.from({ length: count }, () => {
+	// Cubing the random number makes most specks small and only a few big clumps.
+	const size = round(1 + Math.random() ** 3 * 3); // 1px to 4px across
+	return {
+		x: between(0, 100), // % across
+		start: between(0, 100), // % down, where it sits if motion is off
+		size,
+		glow: between(0.55, 1), // how bright
+		// Bigger clumps sink faster, as real ones do: about 40 to 130 seconds to fall the whole way.
+		fall: round(between(90, 130) / (0.6 + size * 0.4)),
+		sway: between(4, 18) * (Math.random() < 0.5 ? -1 : 1), // px side to side
+		swayTime: between(5, 12), // seconds per wobble
+	};
+});
+---
+
+<div class="snow" style={`--top: ${top}`} aria-hidden="true">
+	{
+		specks.map((speck) => (
+			<span
+				class="speck"
+				style={`--x: ${speck.x}%; --start: ${speck.start}; --size: ${speck.size}px; --glow: ${speck.glow}; --fall: ${speck.fall}s; --sway: ${speck.sway}px; --sway-time: ${speck.swayTime}s`}
+			>
+				<i />
+			</span>
+		))
+	}
+</div>
+
+<style>
+	/* The area the specks fall through. It is a size container, so each speck can fall
+	   exactly its full height (100cqh) however long the page is, and it fades in at the top
+	   and out at the bottom, so specks never pop in or out. Behind the text, in front of the
+	   water, and never in the way of a click. */
+	.snow {
+		position: absolute;
+		z-index: -1;
+		top: var(--top);
+		bottom: 0;
+		left: 0;
+		right: 0;
+		container-type: size;
+		mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+		opacity: 0.85;
+		pointer-events: none;
+	}
+
+	/* Each speck starts where the build placed it, so with motion off the snow is a still,
+	   uneven scatter. The outer span falls; the inner dot sways and glows, so the two
+	   movements add up. */
+	.speck {
+		position: absolute;
+		top: 0;
+		left: var(--x);
+		translate: 0 calc(var(--start) * 1cqh);
+	}
+
+	.speck i {
+		display: block;
+		width: var(--size);
+		height: var(--size);
+		border-radius: 50%;
+		background: var(--colour-glow);
+		opacity: var(--glow);
+		/* A soft edge, so the bigger clumps read as fluff rather than hard dots. */
+		box-shadow: 0 0 calc(var(--size) * 1.5) var(--colour-glow);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* Each speck falls at its own speed, starting partway down its fall (the negative
+		   delay) so the snow is already scattered when the page opens, not starting in a row. */
+		.speck {
+			animation: fall var(--fall) linear infinite;
+			animation-delay: calc(var(--fall) * var(--start) / -100);
+		}
+
+		.speck i {
+			animation: drift var(--sway-time) ease-in-out infinite alternate;
+		}
+
+		@keyframes fall {
+			from {
+				translate: 0 0;
+			}
+
+			to {
+				translate: 0 100cqh;
+			}
+		}
+
+		/* Pushed side to side by the water, dimming a little on the way. */
+		@keyframes drift {
+			from {
+				transform: translateX(calc(var(--sway) * -1));
+			}
+
+			to {
+				transform: translateX(var(--sway));
+				opacity: calc(var(--glow) * 0.6);
+			}
+		}
+	}
+</style>

@@ -1,7 +1,9 @@
 ---
-// Starts in deep water, where Writing sits in the home page dive.
+// Starts in deep water, where Writing sits in the home page dive, with marine snow drifting
+// through it: in the midnight zone the only light is what living things make.
 import { getEntry } from 'astro:content';
 import ArrowRow from '../../components/ArrowRow.astro';
+import MarineSnow from '../../components/MarineSnow.astro';
 import PageHead from '../../components/PageHead.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, getPosts } from '../../lib/content';
@@ -30,6 +32,9 @@ const posts = await getPosts();
 			))
 		}
 	</div>
+
+	{/* About as dense as the home page's snow, for a page about a screen tall. */}
+	<MarineSnow slot="underwater" count={50} />
 </BaseLayout>
 
 <style>
