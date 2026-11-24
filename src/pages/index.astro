@@ -23,6 +23,7 @@ import {
 	getFeaturedExperience,
 	getPosts,
 	getProjects,
+	hasFullChapter,
 } from '../lib/content';
 
 const { data: site } = await getEntry('site', 'site');
@@ -31,6 +32,9 @@ const projects = (await getProjects()).filter((project) => project.data.featured
 // The home page gives a taste: the three most recently finished cards. Work shows them all,
 // so the two pages are not the same list twice.
 const proof = (await getFeaturedExperience()).slice(0, 3);
+// The latest chapter is where he is now, so the dive ends on where he is heading. Its line
+// comes from its own file, so rewriting the chapter updates the home page too.
+const latestChapter = chapters.at(-1);
 const { data: about } = await getEntry('about', 'about');
 // The university comes from the degree's own file, so it is written in one place.
 const degree = await getEntry('experience', 'warwick-degree');
@@ -150,6 +154,17 @@ const latestPost = (await getPosts())[0];
 
 	<section class="section floor" data-zone={site.floorZone}>
 		<h2>{site.floorHeading}</h2>
+		{
+			latestChapter && hasFullChapter(latestChapter) && (
+				<div class="rows">
+					<ArrowRow
+						href={`/journey/${latestChapter.id}`}
+						title={latestChapter.data.title}
+						detail={latestChapter.data.line}
+					/>
+				</div>
+			)
+		}
 		<p>{site.floorLine}</p>
 		{
 			site.linkedin && (
@@ -528,6 +543,12 @@ const latestPost = (await getPosts())[0];
 		display: grid;
 		gap: var(--space-medium);
 		padding-bottom: 0;
+	}
+
+	/* Extra room under the Now row, so "where I am now" and "how to reach me" read as two
+	   separate things rather than one block. */
+	.floor .rows {
+		margin-bottom: var(--space-medium);
 	}
 
 </style>
