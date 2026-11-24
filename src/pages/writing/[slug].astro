@@ -1,5 +1,9 @@
 ---
+// One post, in midnight water like Writing. Marine snow drifts only around the title and
+// fades out before the writing starts, because movement beside a paragraph pulls the eye
+// away from reading it.
 import { getEntry, render } from 'astro:content';
+import MarineSnow from '../../components/MarineSnow.astro';
 import PageHead from '../../components/PageHead.astro';
 import Reading from '../../components/Reading.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -22,9 +26,12 @@ const { Content } = await render(post);
 	opening="water"
 	water="var(--water-midnight)"
 >
-	<PageHead title={post.data.title} small back={{ href: '/writing', label: site.writingTitle }}>
-		<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-	</PageHead>
+	<div class="head">
+		<MarineSnow count={25} />
+		<PageHead title={post.data.title} small back={{ href: '/writing', label: site.writingTitle }}>
+			<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+		</PageHead>
+	</div>
 
 	<Reading image={post.data.image}>
 		<Content />
@@ -46,5 +53,17 @@ const { Content } = await render(post);
 
 	.back {
 		padding-block: var(--space-large);
+	}
+
+	/* The snow fills the title area out to the edges of the screen and up under the menu,
+	   rather than stopping at the page margins. */
+	.head {
+		position: relative;
+	}
+
+	.head :global(.snow) {
+		top: calc(var(--header-height) * -1);
+		left: calc(var(--page-gutter) * -1);
+		right: calc(var(--page-gutter) * -1);
 	}
 </style>
