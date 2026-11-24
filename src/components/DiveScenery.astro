@@ -1,10 +1,11 @@
 ---
 // Life in the water on the way down the home page: the sun's rays carrying on below the
 // waves and fading out at different depths within the sunlit zone, a jellyfish glowing in the dark
-// middle, and marine snow (MarineSnow.astro), the specks that drift down through the deep
+// middle (Jellyfish.astro), and marine snow (MarineSnow.astro), the specks that drift down through the deep
 // ocean, lower still. It sits behind the text and screen readers skip it. With reduced motion
 // everything stays, still.
 import { sunrays } from '../lib/sunrays';
+import Jellyfish from './Jellyfish.astro';
 import MarineSnow from './MarineSnow.astro';
 ---
 
@@ -21,10 +22,7 @@ import MarineSnow from './MarineSnow.astro';
 		<g></g>
 	</svg>
 
-	<svg class="jelly" viewBox="0 0 80 140">
-		<path class="bell" d="M8 40 C 8 16, 24 4, 40 4 C 56 4, 72 16, 72 40 C 64 44, 56 40, 48 44 C 42 40, 38 40, 32 44 C 24 40, 16 44, 8 40 Z"></path>
-		<path class="tentacles" d="M18 44 C 14 70, 24 90, 16 120 M30 46 C 28 76, 36 96, 30 132 M44 46 C 46 74, 38 98, 44 128 M58 44 C 62 72, 54 92, 62 118"></path>
-	</svg>
+	<Jellyfish />
 
 	<MarineSnow count={120} top="62%" />
 </div>
@@ -145,31 +143,16 @@ import MarineSnow from './MarineSnow.astro';
 		stop-opacity: 0;
 	}
 
-	/* The jellyfish, glowing faintly, in the darker water partway down. */
-	.jelly {
+	/* The jellyfish in the darker water partway down, off to the right of the text. */
+	.scenery :global(.jelly) {
 		position: absolute;
 		top: 48%;
 		right: 7%;
-		width: clamp(3rem, 6vw, 5rem);
-		filter: drop-shadow(0 0 0.75rem var(--colour-glow));
-	}
-
-	.bell {
-		fill: color-mix(in srgb, var(--colour-on-water) 22%, transparent);
-		stroke: var(--colour-glow);
-		stroke-width: 2;
-	}
-
-	.tentacles {
-		fill: none;
-		stroke: var(--colour-glow);
-		stroke-width: 2;
-		stroke-linecap: round;
 	}
 
 	/* On a phone there is no spare space beside the text, so the jellyfish stays out. */
 	@media (width < 48em) {
-		.jelly {
+		.scenery :global(.jelly) {
 			display: none;
 		}
 	}
@@ -188,10 +171,6 @@ import MarineSnow from './MarineSnow.astro';
 			animation-delay: -4s;
 		}
 
-		.jelly {
-			animation: bob 7s ease-in-out infinite;
-		}
-
 		@keyframes shimmer {
 			from {
 				opacity: 0.5;
@@ -199,22 +178,6 @@ import MarineSnow from './MarineSnow.astro';
 
 			to {
 				opacity: 1;
-			}
-		}
-
-		/* A pulse up, then a slow sink, the way jellyfish swim. */
-		@keyframes bob {
-			0%,
-			100% {
-				transform: translateY(0) scaleY(1);
-			}
-
-			20% {
-				transform: translateY(-1.5rem) scaleY(0.92);
-			}
-
-			60% {
-				transform: translateY(-0.5rem) scaleY(1.03);
 			}
 		}
 	}

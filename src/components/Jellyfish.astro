@@ -1,0 +1,55 @@
+---
+// A jellyfish glowing faintly in the dark water, swimming in slow pulses. Used on the home
+// page's way down (inside DiveScenery.astro) and beside the chapters on Journey, where the
+// twilight zone begins and the first living light appears. The page that uses it decides
+// where it sits and when it hides, by styling the "jelly" class. Screen readers skip it, and
+// with reduced motion it hangs still.
+---
+
+<svg class="jelly" viewBox="0 0 80 140" aria-hidden="true">
+	<path class="bell" d="M8 40 C 8 16, 24 4, 40 4 C 56 4, 72 16, 72 40 C 64 44, 56 40, 48 44 C 42 40, 38 40, 32 44 C 24 40, 16 44, 8 40 Z"></path>
+	<path class="tentacles" d="M18 44 C 14 70, 24 90, 16 120 M30 46 C 28 76, 36 96, 30 132 M44 46 C 46 74, 38 98, 44 128 M58 44 C 62 72, 54 92, 62 118"></path>
+</svg>
+
+<style>
+	.jelly {
+		width: clamp(3rem, 6vw, 5rem);
+		filter: drop-shadow(0 0 0.75rem var(--colour-glow));
+		pointer-events: none;
+	}
+
+	.bell {
+		fill: color-mix(in srgb, var(--colour-on-water) 22%, transparent);
+		stroke: var(--colour-glow);
+		stroke-width: 2;
+	}
+
+	.tentacles {
+		fill: none;
+		stroke: var(--colour-glow);
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.jelly {
+			animation: bob 7s ease-in-out infinite;
+		}
+
+		/* A pulse up, then a slow sink, the way jellyfish swim. */
+		@keyframes bob {
+			0%,
+			100% {
+				transform: translateY(0) scaleY(1);
+			}
+
+			20% {
+				transform: translateY(-1.5rem) scaleY(0.92);
+			}
+
+			60% {
+				transform: translateY(-0.5rem) scaleY(1.03);
+			}
+		}
+	}
+</style>

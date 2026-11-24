@@ -2,9 +2,12 @@
 // The journey as a dive: the sentence and the route hold still on one side, the route
 // lighting up place by place, while each chapter's line and link drift past on the other. It reads the chapters in
 // src/content/journey/, so a new chapter appears here and on the route by itself.
+// Journey sits in twilight water, where the first living light appears, so a jellyfish
+// drifts in the open water under the route.
 import { getEntry } from 'astro:content';
 import PageHead from '../../components/PageHead.astro';
 import VoyageMap from '../../components/VoyageMap.astro';
+import Jellyfish from '../../components/Jellyfish.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { chapterYears, getChapters, hasFullChapter } from '../../lib/content';
 
@@ -24,6 +27,7 @@ const chapters = await getChapters();
 		<div class="route">
 			<p class="pinned">{site.pinnedSentence}</p>
 			<VoyageMap chapters={chapters} follow down />
+				<Jellyfish />
 		</div>
 		<div class="chapters">
 			{
@@ -71,6 +75,11 @@ const chapters = await getChapters();
 		text-wrap: balance;
 	}
 
+	/* Only where the route holds still beside the chapters (below) is there open water for it. */
+	.route :global(.jelly) {
+		display: none;
+	}
+
 	.chapter {
 		display: grid;
 		gap: var(--space-tiny);
@@ -106,6 +115,16 @@ const chapters = await getChapters();
 		.route {
 			position: sticky;
 			top: calc(var(--header-height) + var(--space-medium));
+		}
+
+		/* Beside the lower stops of the route, in the empty water right of the place names,
+		   so it travels with the route and stays in view as you scroll. It sits inside the
+		   route's own height, so it fits on any screen the route fits on. */
+		.route :global(.jelly) {
+			display: block;
+			position: absolute;
+			bottom: 0;
+			left: 60%;
 		}
 
 		.chapter {
