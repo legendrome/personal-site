@@ -61,6 +61,8 @@ const specks = Array.from({ length: count }, () => {
 		left: 0;
 		right: 0;
 		container-type: size;
+		/* A speck swaying at the edge must not make a phone screen scroll sideways. */
+		overflow: hidden;
 		mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
 		opacity: 0.85;
 		pointer-events: none;
