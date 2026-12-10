@@ -12,7 +12,8 @@ export default defineConfig({
 			name: 'Unbounded',
 			cssVariable: '--font-unbounded',
 			provider: fontProviders.google(),
-			weights: [800],
+			// One weight only; --weight-title in src/styles/tokens.css uses it.
+			weights: [600],
 		},
 		{
 			name: 'Karla',

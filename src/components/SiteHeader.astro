@@ -2,7 +2,8 @@
 // Looks like one header that never moves. There are really two, one placed inside the
 // sky and one inside the water, both fixed to the same spot. The clip-path on those two
 // areas in BaseLayout.astro shows each copy only over its own area, so the text changes
-// colour exactly at the waterline as you scroll. The script in BaseLayout.astro switches
+// colour at the waterline as you scroll. A third, for the eye only, is cut to the shape of
+// the waves, so the change follows their curve. The script in BaseLayout.astro switches
 // off whichever copy is out of sight, so keyboard users meet one set of links.
 import { getEntry } from 'astro:content';
 
@@ -114,6 +115,11 @@ const sunRoom = path === '/';
 	/* Pages that start under water have no waves or rays at the top, so the bar is whole. */
 	:global(.no-sky) .water::before {
 		clip-path: none;
+	}
+
+	/* The copy cut to the waves is only its text: the waves are already its background. */
+	:global(.menu-on-wave) .water::before {
+		display: none;
 	}
 
 	.home {

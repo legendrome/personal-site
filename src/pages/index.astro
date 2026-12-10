@@ -211,7 +211,8 @@ const latestPost = (await getPosts())[0];
 	   short piece sits in the sky's part of the page and ties it up to the boat's hull. */
 	.rope-to-hull {
 		position: absolute;
-		z-index: 3;
+		/* In front of the waves (6 in BaseLayout.astro). */
+		z-index: 7;
 		left: calc(12% + var(--boat-width) / 2 - 1px);
 		bottom: var(--waterline-overlap);
 		width: var(--line-thin);
