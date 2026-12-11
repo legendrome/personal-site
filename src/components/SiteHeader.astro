@@ -32,16 +32,33 @@ const sunRoom = path === '/';
 		</svg>
 		<span class="full">{site.name}</span>
 	</a>
-	<nav aria-label="Main">
+	<div class="menu">
+		{/* The menu stays on screen, so this keeps the way to reach him in view on every page.
+		    Outside the nav, which lists only pages of this site, and before it, because About has
+		    to come last to sit on the home page's sun. */}
 		{
-			site.nav.map(({ label, href }) => (
-				// A project page counts as being in Work, so Work stays marked there too.
-				<a href={href} aria-current={path === href || path.startsWith(`${href}/`) ? 'true' : undefined}>
-					{label}
+			site.linkedin && (
+				<a href={site.linkedin} class="linkedin" aria-label="LinkedIn" title="LinkedIn">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path
+							fill-rule="evenodd"
+							d="M4 1h16a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z M5 9.5h3V19H5Z M6.5 4.7a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5Z M10 9.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6c2.7 0 3.6 1.7 3.6 4.3V19h-3v-5c0-1.4-.3-2.3-1.6-2.3c-1.3 0-1.9.9-1.9 2.3v5h-3Z"
+						/>
+					</svg>
 				</a>
-			))
+			)
 		}
-	</nav>
+		<nav aria-label="Main">
+			{
+				site.nav.map(({ label, href }) => (
+					// A project page counts as being in Work, so Work stays marked there too.
+					<a href={href} aria-current={path === href || path.startsWith(`${href}/`) ? 'true' : undefined}>
+						{label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
 </header>
 
 <style>
@@ -122,6 +139,19 @@ const sunRoom = path === '/';
 		display: none;
 	}
 
+	.menu {
+		display: flex;
+		align-items: center;
+		gap: var(--space-small);
+	}
+
+	.linkedin svg {
+		display: block;
+		width: 1.4em;
+		height: 1.4em;
+		fill: currentColor;
+	}
+
 	.home {
 		display: inline-flex;
 		align-items: center;
@@ -186,6 +216,15 @@ const sunRoom = path === '/';
 	}
 
 	@media (width < 48em) {
+		/* Small enough for the boat, LinkedIn and the four links to share one line. */
+		.site-header {
+			font-size: var(--size-small);
+		}
+
+		.menu {
+			gap: var(--space-tiny);
+		}
+
 		.full {
 			/* Hidden from sight but still read out, so the link keeps its real name. */
 			position: absolute;
@@ -196,7 +235,7 @@ const sunRoom = path === '/';
 			white-space: nowrap;
 		}
 
-		/* On a phone the boat alone is the logo, so the four links fit beside it. The name is
+		/* On a phone the boat alone is the logo, so everything fits beside it. The name is
 		   still read out to screen readers, above. */
 		.boat-mark {
 			width: 2em;
@@ -204,10 +243,10 @@ const sunRoom = path === '/';
 		}
 	}
 
-	/* The smallest phones cannot fit the boat and four links at the normal size. */
+	/* The smallest phones need a smaller boat and tighter gaps as well. */
 	@media (max-width: 370px) {
 		.site-header {
-			font-size: var(--size-small);
+			gap: var(--space-tiny);
 		}
 
 		.boat-mark {

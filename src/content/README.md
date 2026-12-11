@@ -57,7 +57,7 @@ The placeholder project and post can simply be deleted once you have real ones.
 | `backUp` | The link at the bottom of every page, which returns to the top |
 | `skipLink` | The link keyboard users meet first, which jumps past the header |
 | `nav` | The header menu, with each item's label and the page it goes to |
-| `github`, `linkedin` | Your links in the footer, each a full address starting with `https://` |
+| `github`, `linkedin` | Your links in the footer, each a full address starting with `https://`. `linkedin` is also the badge in the menu and the orange button |
 
 `linkedin` is optional, and its link is left out until you add a line for it. Put it just above `github`, in the same form:
 
