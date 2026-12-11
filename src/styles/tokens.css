@@ -80,6 +80,13 @@
 	   weight of the title font is downloaded (astro.config.mjs), so change both together. */
 	--weight-title: 600;
 
+	/* The size everything else is measured from. Phones and laptops use the browser's own
+	   size. Past 1600px wide it grows slowly (130% on a 2560px monitor, never past 140%), and
+	   the text, spacing, boat and sun grow with it, so a big monitor is filled the way a
+	   laptop is instead of showing a laptop-sized page in one corner. It starts from 100%
+	   rather than a fixed size, so it respects anyone who has made their browser's text bigger. */
+	--size-root: clamp(100%, 100% + 0.5vw - 8px, 140%);
+
 	/* The type scale: six sizes, smallest to largest. Every text size on the site is one of
 	   these steps, so headings always sit in proportion to each other. The middle value of
 	   each clamp() grows with the screen, between the two limits. */
@@ -116,6 +123,8 @@
 	--list-length: 52em;
 	/* The widest a page gets, used by About so wide screens fill out without lines getting long. */
 	--wide-length: 76em;
+	/* The widest a row of cards gets, and the home page route under it. Wider, because cards sit side by side and each stays short. */
+	--cards-length: 100em;
 	--radius: 6px;
 	--radius-pill: 999px;
 

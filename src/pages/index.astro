@@ -434,7 +434,7 @@ const latestPost = (await getPosts())[0];
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 		gap: var(--space-small);
-		max-width: var(--wide-length);
+		max-width: var(--cards-length);
 		margin-top: var(--space-small);
 	}
 
@@ -444,7 +444,7 @@ const latestPost = (await getPosts())[0];
 	}
 
 	.map {
-		max-width: var(--wide-length);
+		max-width: var(--cards-length);
 		margin-block: var(--space-medium);
 	}
 
