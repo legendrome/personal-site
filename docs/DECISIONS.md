@@ -202,6 +202,20 @@ Every lasting choice and why. Newest at the bottom. Before changing anything cov
 
 **Short pages fill the screen with water, and the footer gap is smaller.** Writing, with one post, was shorter than the screen, so a strip of bare page showed under the footer. Pages that open under water now stretch to at least the screen's height, with the spare space above the footer (the usual "sticky footer" pattern, rather than pinning the footer, which would cover text on long pages). The space under the footer is halved, to match the space above it.
 
+## 2026-12-11: scenery on every page, easier reading, wide screens
+
+**The deeper you go, the more the light comes from life itself.** The scenery used to stop at the home page. Now each inner page has a light touch for its depth: sun rays on Work and projects, a jellyfish beside the route on Journey, snow on Writing and behind post titles, and one slow cloud on About. Chapter pages go from sunlight at the first to glowing specks at the last, worked out from the chapter's position, so a new chapter needs no setup. On pages read top to bottom the scenery stays around the title, because movement beside paragraphs pulls the eye. Each creature is one component shared with the home page (`MarineSnow`, `Jellyfish`, `SunRays`, `Cloud`), so the snow's numbers now live in `MarineSnow.astro`.
+
+**The home page shows three proof cards, and Work shows them all.** Showing the same full set twice gave no reason to open Work. Home also ends on the latest chapter, so a reader leaves on what is next.
+
+**Text in the water has at least 7:1 contrast.** A friend found white on light blue tiring, and measuring showed the top of Home and Work at about 5:1. The shallow and mid water are darker, the text is a warm white, and headings are semi-bold and smaller so they lead without shouting. Under a sun ray the contrast dips to about 6.5:1. Cream on black was the suggestion, but it would have cost the sea.
+
+**The menu changes colour along the curve of the waves.** This adds to the two headers of 2026-11-05. They meet at a straight line, which left navy text on the water wherever a wave rose above it, and the darker water made that worse. A third copy of the menu, for the eye only, is cut to the waves' outline.
+
+**LinkedIn is a badge in the menu.** The menu already stays on screen, so this keeps contact in reach everywhere without a floating button, which would cover text on phones. It comes before the links because About has to be last to sit on the sun. To fit it, phone menu text is the small size.
+
+**Past 1600px wide, the whole site grows with the screen.** On a large monitor the content stopped at laptop size and left half the screen empty. Almost every size is relative, so one setting, `--size-root`, scales them all together, up to 140%. Card rows may also spread wider (`--cards-length`). Paragraphs keep their line length, because lines that cross a whole monitor are tiring to read.
+
 ## Open questions
 
 **Domain.** “2026-11-03 - Registered sujithbandaru.com at Cloudflare, auto-renew on.”
