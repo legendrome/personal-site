@@ -1,0 +1,330 @@
+---
+// The night sky, for posts marked `nightSky: true`. Each "##" heading in the post is one
+// star; as the reader reaches a heading its star lights, lines join stars once both ends are
+// lit, and fainter stars fill in behind. With the last heading the eight stars turn out to be
+// the site's own boat. The idea is the post's closing line: you see one star at a time, and
+// the rest come together around it.
+//
+// Everything is drawn here at build time; the script below only switches stars on and off.
+// Without JavaScript the finished boat simply shows.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const questions = Astro.props.headings.filter((heading) => heading.depth === 2);
+
+// The boat has eight stars, so the post needs exactly eight questions. Failing the build
+// names the problem, where a missing star would only show as a broken drawing.
+if (questions.length !== 8) {
+	throw new Error(
+		`A post with nightSky: true needs exactly eight "##" headings, one per star. This one has ${questions.length}.`,
+	);
+}
+
+// The boat from the menu (viewBox 0 0 120 90), as eight points. They are listed in the order
+// they light, which jumps around the shape so the boat stays a surprise until the end.
+const stars = [
+	[60, 2],
+	[22, 88],
+	[99, 60],
+	[115, 68],
+	[17, 60],
+	[98, 88],
+	[60, 60],
+	[5, 68],
+];
+
+// Pairs of stars, by their place in the list above. A line draws once both its stars are lit.
+const lines = [
+	[0, 2],
+	[0, 4],
+	[1, 5],
+	[3, 5],
+	[0, 6],
+	[4, 6],
+	[2, 6],
+	[7, 3],
+	[7, 1],
+].map(([a, b]) => ({ a: stars[a], b: stars[b], litAt: Math.max(a, b) + 1 }));
+
+// The faint background stars, in eight groups, one more group appearing per question. A fixed
+// seed, so the sky is the same on every build rather than reshuffled each time.
+let seed = 7;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const dust = stars.map((_, group) =>
+	Array.from({ length: 8 + group * 4 }, () => ({
+		x: `${(random() * 100).toFixed(2)}%`,
+		y: `${(random() * 86).toFixed(2)}%`,
+		r: (0.5 + random() * 0.9).toFixed(2),
+		opacity: (0.2 + random() * 0.5).toFixed(2),
+	})),
+);
+---
+
+<div class="night-sky done" data-questions={questions.map((question) => question.slug).join(' ')}>
+	<svg class="dust" aria-hidden="true">
+		{
+			dust.map((group) => (
+				<g class="on">
+					{group.map((speck) => (
+						<circle cx={speck.x} cy={speck.y} r={speck.r} opacity={speck.opacity} />
+					))}
+				</g>
+			))
+		}
+	</svg>
+
+	<svg class="shape" viewBox="-4 -4 128 100" role="group" aria-label="Stars, one for each question">
+		<defs>
+			{/* Colours set through style, because SVG attributes cannot read CSS variables. */}
+			<radialGradient id="star-glow">
+				<stop style="stop-color: var(--colour-sun)" stop-opacity="0.75"></stop>
+				<stop offset="0.3" style="stop-color: var(--colour-sun)" stop-opacity="0.2"></stop>
+				<stop offset="1" style="stop-color: var(--colour-sun)" stop-opacity="0"></stop>
+			</radialGradient>
+		</defs>
+		<path class="sail" d="M60 2L17 60H99ZM5 68H115L98 88H22Z"></path>
+		{
+			lines.map((line) => (
+				<line
+					class="edge on"
+					data-lit-at={line.litAt}
+					pathLength="1"
+					x1={line.a[0]}
+					y1={line.a[1]}
+					x2={line.b[0]}
+					y2={line.b[1]}
+				/>
+			))
+		}
+		{
+			stars.map(([x, y], index) => (
+				<a class="star on" href={`#${questions[index].slug}`} aria-label={questions[index].text}>
+					<circle class="glow" cx={x} cy={y} r="11" />
+					<circle class="dot" cx={x} cy={y} r="1.15" />
+					{/* A larger invisible circle, so the star is easy to click or tap. */}
+					<circle class="hit" cx={x} cy={y} r="6" />
+				</a>
+			))
+		}
+	</svg>
+
+	<svg class="sea" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+		<path d="M0 40C180 10 360 70 540 40S900 10 1080 40 1320 70 1440 36V90H0Z"></path>
+	</svg>
+	<svg class="boat" viewBox="0 0 120 90" aria-hidden="true">
+		<path d="M58 6V62H18ZM64 18V62H98ZM6 66H114L98 88H22Z"></path>
+	</svg>
+</div>
+
+<script>
+	const sky = document.querySelector<HTMLElement>('.night-sky');
+	if (sky) {
+		const headings = (sky.dataset.questions ?? '')
+			.split(' ')
+			.map((slug) => document.getElementById(slug))
+			.filter((heading) => heading !== null);
+		const stars = [...sky.querySelectorAll<SVGAElement>('.star')];
+		const edges = [...sky.querySelectorAll<SVGLineElement>('.edge')];
+		const groups = [...sky.querySelectorAll<SVGGElement>('.dust g')];
+		const shape = sky.querySelector('.shape');
+
+		// How many questions the reader has reached: a heading counts once it is past the middle
+		// of the screen, or lower on a phone, where the sky covers the top of the screen.
+		function reached() {
+			const line = innerHeight * (innerWidth < 768 ? 0.75 : 0.55);
+			// At the very bottom of the page every star is lit, even if the last heading never
+			// got that far up the screen.
+			if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return headings.length;
+			return headings.filter((heading) => heading.getBoundingClientRect().top < line).length;
+		}
+
+		function light() {
+			const count = reached();
+			stars.forEach((star, index) => {
+				const on = index < count;
+				star.classList.toggle('on', on);
+				star.classList.toggle('now', index === count - 1);
+				// Only lit stars can be reached with the keyboard, the way only they can be seen.
+				star.setAttribute('tabindex', on ? '0' : '-1');
+			});
+			edges.forEach((edge) => edge.classList.toggle('on', Number(edge.dataset.litAt) <= count));
+			groups.forEach((group, index) => group.classList.toggle('on', index < count));
+			sky?.classList.toggle('done', count === stars.length);
+			shape?.classList.toggle('done', count === stars.length);
+		}
+
+		addEventListener('scroll', light, { passive: true });
+		addEventListener('resize', light);
+		light();
+	}
+</script>
+
+<style>
+	/* Beside the writing on a computer, it stays in view while the post scrolls past. */
+	.night-sky {
+		position: sticky;
+		top: var(--header-height);
+		height: calc(100svh - var(--header-height));
+		pointer-events: none;
+	}
+
+	svg {
+		position: absolute;
+		display: block;
+	}
+
+	.dust {
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		fill: var(--colour-on-water);
+	}
+
+	.dust g {
+		opacity: 0;
+		transition: opacity 2s;
+	}
+
+	.dust g.on {
+		opacity: 1;
+	}
+
+	.shape {
+		left: 8%;
+		top: 12%;
+		width: 84%;
+		height: 62%;
+		overflow: visible;
+	}
+
+	/* Each line draws itself from one star to the other, by revealing its dashed stroke. */
+	.edge {
+		stroke: var(--colour-on-water);
+		stroke-width: 0.45;
+		opacity: 0.6;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+		transition: stroke-dashoffset 1.6s ease 0.3s;
+	}
+
+	.edge.on {
+		stroke-dashoffset: 0;
+	}
+
+	/* A faint fill that shows the boat's sails once every star is lit. */
+	.sail {
+		fill: var(--colour-on-water);
+		opacity: 0;
+		transition: opacity 0.3s;
+	}
+
+	.shape.done .sail {
+		opacity: 0.09;
+		transition: opacity 2s ease 1.4s;
+	}
+
+	.star {
+		opacity: 0;
+		transition: opacity 1.2s;
+	}
+
+	.star.on {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	/* The star for the question being read glows brighter, and they all do at the end. */
+	.glow {
+		fill: url(#star-glow);
+		opacity: 0.25;
+		transform-box: fill-box;
+		transform-origin: center;
+		scale: 0.6;
+		transition:
+			opacity 1.2s,
+			scale 1.2s;
+	}
+
+	.star.now .glow,
+	.shape.done .glow {
+		opacity: 1;
+		scale: 1;
+	}
+
+	.dot {
+		fill: var(--colour-sun);
+	}
+
+	.hit {
+		fill: transparent;
+	}
+
+	.star:focus-visible {
+		outline: none;
+	}
+
+	.star:focus-visible .hit {
+		stroke: var(--colour-on-water);
+		stroke-width: 0.5;
+	}
+
+	/* The boat sits on a dark sea under its own stars. */
+	.sea {
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		height: 11%;
+		fill: color-mix(in srgb, var(--colour-water-floor) 70%, black);
+	}
+
+	.boat {
+		left: 12%;
+		bottom: 7%;
+		width: 3.5rem;
+		fill: color-mix(in srgb, var(--colour-water-floor) 40%, black);
+	}
+
+	/* On a phone the sky is a strip at the top of the screen, and the writing fades out just
+	   before it passes underneath. */
+	@media (width < 48em) {
+		.night-sky {
+			z-index: 1;
+			height: 34svh;
+			margin-inline: calc(var(--page-gutter) * -1);
+			background: linear-gradient(var(--colour-water-floor) 85%, transparent);
+		}
+
+		.dust {
+			height: 88%;
+		}
+
+		.shape {
+			left: 22%;
+			top: 6%;
+			width: 56%;
+			height: 78%;
+		}
+
+		.glow {
+			scale: 0.8;
+		}
+
+		.hit {
+			r: 11;
+		}
+
+		.sea,
+		.boat {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.night-sky * {
+			transition: none !important;
+		}
+	}
+</style>

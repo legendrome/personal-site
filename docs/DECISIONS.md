@@ -216,6 +216,12 @@ Every lasting choice and why. Newest at the bottom. Before changing anything cov
 
 **Past 1600px wide, the whole site grows with the screen.** On a large monitor the content stopped at laptop size and left half the screen empty. Almost every size is relative, so one setting, `--size-root`, scales them all together, up to 140%. Card rows may also spread wider (`--cards-length`). Paragraphs keep their line length, because lines that cross a whole monitor are tiring to read.
 
+## 2026-12-17: night sky posts
+
+**A post can opt into a night sky with `nightSky: true`.** Made for "I had never done this before", a post about early startup work told as eight questions. Each question lights a star, and at the end the stars turn out to be the site's boat, which is the post's own closing line: you see one star at a time, and the rest come together around it. The 2026-11-03 direction rejected starry decoration as gimmicky. This is a different case, because here the stars carry the post's structure and meaning rather than decorating the page, and it applies only to posts that opt in. Sujith chose it from the formats offered while the post was being written, and approved the draft and preview on 2026-12-17.
+
+The stars are drawn at build time and a short script only switches them on, so without JavaScript the finished boat shows and the post reads normally. The build stops when such a post does not have exactly eight `##` headings, because the boat has eight stars and a missing one would only show as a broken drawing. The page is one flat shade of night (`--water-night`) rather than the midnight gradient, so the sky strip on a phone matches the page behind it.
+
 ## Open questions
 
 **Domain.** “2026-11-03 - Registered sujithbandaru.com at Cloudflare, auto-renew on.”

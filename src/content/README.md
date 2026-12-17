@@ -95,6 +95,8 @@ Your writing starts here.
 
 All three fields are required. Add `draft: true` to keep the post off the site. The post with the newest `date` is the one shown on the home page.
 
+Add `nightSky: true` to set the post beside a night sky, like "I had never done this before". Each `##` heading lights one star as the reader reaches it, and the eight stars end up drawing the site's boat. It needs exactly eight `##` headings, one per star: with any other number the build stops and says so. On a phone the sky is a strip across the top. The look and the star positions are in `src/components/NightSky.astro`.
+
 ## Add a project
 
 Create a file in `projects/` and copy this in:

@@ -72,6 +72,9 @@
 	--water-sunlit: linear-gradient(var(--colour-water-shallow), var(--colour-water-mid));
 	--water-twilight: linear-gradient(var(--colour-water-mid), var(--colour-water-deep));
 	--water-midnight: linear-gradient(var(--colour-water-deep), var(--colour-water-floor));
+	/* One flat shade for night sky posts, so the sky strip on a phone matches the page behind
+	   it all the way down. Written as a gradient because the menu copies it as an image. */
+	--water-night: linear-gradient(var(--colour-water-floor), var(--colour-water-floor));
 
 	/* Fonts */
 	--font-title: var(--font-unbounded), 'Arial Black', sans-serif;

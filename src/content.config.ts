@@ -19,6 +19,9 @@ const posts = defineCollection({
 			date: z.coerce.date({ error: 'Needs a date written like 2026-11-04' }),
 			description: z.string(),
 			image: optionalImage(image),
+			// Sets the post beside a night sky whose stars light one per "##" heading and end
+			// as the site's boat. Needs exactly eight headings. See src/components/NightSky.astro.
+			nightSky: z.boolean().default(false),
 			draft: z.boolean().default(false),
 		}),
 });

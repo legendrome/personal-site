@@ -1,9 +1,11 @@
 ---
 // One post, in midnight water like Writing. Marine snow drifts only around the title and
 // fades out before the writing starts, because movement beside a paragraph pulls the eye
-// away from reading it.
+// away from reading it. A post marked `nightSky: true` is laid out beside a night sky
+// instead, so it has no snow: the stars take its place.
 import { getEntry, render } from 'astro:content';
 import MarineSnow from '../../components/MarineSnow.astro';
+import NightSky from '../../components/NightSky.astro';
 import PageHead from '../../components/PageHead.astro';
 import Reading from '../../components/Reading.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -16,7 +18,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { data: site } = await getEntry('site', 'site');
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sky = post.data.nightSky;
 ---
 
 <BaseLayout
@@ -24,20 +27,50 @@ const { Content } = await render(post);
 	description={post.data.description}
 	published={post.data.date}
 	opening="water"
-	water="var(--water-midnight)"
+	water={sky ? 'var(--water-night)' : 'var(--water-midnight)'}
 >
-	<div class="head">
-		<MarineSnow count={25} />
-		<PageHead title={post.data.title} small back={{ href: '/writing', label: site.writingTitle }}>
-			<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-		</PageHead>
-	</div>
+	{
+		sky ? (
+			<div class="sky-post">
+				<NightSky headings={headings} />
+				<div class="sky-writing">
+					{/* The description shows under the title here, because these posts open on a
+					    short title that needs it to say what the post is about. */}
+					<PageHead
+						title={post.data.title}
+						intro={post.data.description}
+						small
+						back={{ href: '/writing', label: site.writingTitle }}
+					>
+						<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+					</PageHead>
+					<Reading image={post.data.image}>
+						<Content />
+					</Reading>
+					<p class="back">
+						<a href="/writing">{site.allWriting}</a>
+					</p>
+				</div>
+			</div>
+		) : (
+			<>
+				<div class="head">
+					<MarineSnow count={25} />
+					<PageHead title={post.data.title} small back={{ href: '/writing', label: site.writingTitle }}>
+						<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+					</PageHead>
+				</div>
 
-	<Reading image={post.data.image}>
-		<Content />
-	</Reading>
+				<Reading image={post.data.image}>
+					<Content />
+				</Reading>
 
-	<p class="back"><a href="/writing">{site.allWriting}</a></p>
+				<p class="back">
+					<a href="/writing">{site.allWriting}</a>
+				</p>
+			</>
+		)
+	}
 </BaseLayout>
 
 <style>
@@ -65,5 +98,38 @@ const { Content } = await render(post);
 		top: calc(var(--header-height) * -1);
 		left: calc(var(--page-gutter) * -1);
 		right: calc(var(--page-gutter) * -1);
+	}
+
+	/* A night sky post: the sky on the left, the writing on the right. */
+	.sky-post {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, var(--line-length));
+		gap: var(--space-huge);
+	}
+
+	/* Room under the last question, so the finished boat stays whole in view while it is read,
+	   before the footer pushes the sky up and off the screen. */
+	.sky-writing {
+		padding-bottom: 20svh;
+	}
+
+	/* Each question gets most of a screen to itself, so its star lights while it is being
+	   read rather than several at once. */
+	.sky-writing :global(.reading h2) {
+		margin-top: 40svh;
+	}
+
+	/* On a phone the sky is a strip across the top, and the writing runs underneath it. */
+	@media (width < 48em) {
+		.sky-post {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.sky-writing :global(.reading h2) {
+			margin-top: 25svh;
+			/* A star tapped in the strip brings its heading to just below the strip. */
+			scroll-margin-top: calc(34svh + var(--space-small));
+		}
 	}
 </style>
