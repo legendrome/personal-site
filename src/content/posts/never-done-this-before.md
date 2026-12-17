@@ -1,5 +1,5 @@
 ---
-title: "I had never done this before"
+title: "Learnings from a startup before it started"
 date: 2026-12-17
 description: "My first weeks working with an early-stage startup."
 nightSky: true
