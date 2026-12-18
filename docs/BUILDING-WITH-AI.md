@@ -10,7 +10,7 @@ The aim: to work with AI like a skilled colleague, not just make it work, and to
 
 I put this site off for a long time, worrying about how I would approach it, what I would even do, what I would put on it. I will never know what to do when I start something new. So I started, and gave myself to the journey.
 
-I did set up as much as I could on day one: the rules file, the decisions file, a phase plan with tests. The rest of what is here I only learned by going through it.
+I did set up as much as I could on day one: `CLAUDE.md`, `docs/DECISIONS.md`, and a phase plan with tests in `STATUS.md`. The rest of what is here I only learned by going through it.
 
 ## 2. Structure is everything
 
@@ -26,7 +26,7 @@ One thing to be precise about, because I first got it wrong: the AI remembers no
 | `.claude/skills/` | Processes written step by step, such as how a page gets written | A good process happens every time, not only when I remember to ask |
 | `.claude/agents/` | Helpers with one job, such as a fact-checker that did not write the draft | Some checks need eyes that did not do the work |
 
-There is also a personal rules file outside the repo, for how I like to work in every project. The project file holds only what is true here, because a rule right for one project can be wrong for another.
+There is also a personal rules file outside the repo, `~/.claude/CLAUDE.md` in my user folder, which Claude Code reads in every project. It holds how I like to work everywhere. The project's own `CLAUDE.md` holds only what is true here, because a rule right for one project can be wrong for another.
 
 Each fact lives in one file, and a change goes to the file that owns it. Copies drift.
 
@@ -56,9 +56,9 @@ Each piece went through roughly the same steps, and the loop got its first step 
 4. Build one page or one component, and preview it before the next.
 5. Explain the change in plain English.
 6. Record it: a decision in `DECISIONS.md`, progress in `STATUS.md`.
-7. Hand test at the end of each phase: I make one change myself with no AI, following only the README. If I cannot, the README or the structure is wrong, and fixing it is part of the phase.
+7. Hand test at the end of each phase: I make one change myself with no AI, following only the READMEs. If I cannot, the READMEs or the structure is wrong, and fixing it is part of the phase.
 
-My first attempt to add a post on my own failed. I had copied formatting marks from the README's example that were not meant to be copied, and the build refused the file. The guide now says so. Ten days later, turning my degree into a highlighted card showed the README never said how cards are ordered, so that got a rule and a field.
+My first attempt to add a post on my own failed. I had copied formatting marks from the example in `src/content/README.md` that were not meant to be copied, and the build refused the file. That README now warns about it. Ten days later, turning my degree into a proof card, one of the highlighted achievements on the home page, showed the README never said how cards are ordered, so that got a rule and a field.
 
 Big redesigns go on a separate branch, so the live site stays as it is until the whole redesign is ready. And the build runs before every commit, because the host runs the same build, and a broken one stops the live site updating.
 
@@ -86,7 +86,7 @@ Measure. A friend found white text on light blue tiring. It measured about 5:1. 
 
 Restraint. Too many sea puns read like a generated theme, so most went and a few I liked stayed. Warm off-white paper is overdone on AI-made sites. A clip-art starfish became a basketball, a nod to my years as captain. A scrolling effect on the jellyfish was too subtle to notice, and motion nobody notices is only code to maintain.
 
-The detail test. Would taking this away make the site feel less like a dive? The rope from the boat to the anchor passes.
+The detail test. Would taking this away make the site feel less like itself? On mine, that means less like a dive. The rope from the boat to the anchor passes.
 
 Motion respects people. Everything that moves stops for visitors whose device asks for less motion, and the site works with JavaScript off.
 
@@ -120,7 +120,7 @@ The first seconds matter: can a stranger tell who this is and what to do next be
 
 Real devices. My graduation speech player looked fine on a computer and sat small in the corner of its panel on an iPhone.
 
-The final checks went through keyboard order, the contrast of every text colour, reduced motion, and every page at 320px, 640px and 1280px wide. They found three places where small text was below the accessibility floor.
+The checks at the end of the design pass went through keyboard order, the contrast of every text colour, reduced motion, and every page at 320px, 640px and 1280px wide. They found three places where small text was below the accessibility floor.
 
 ## 8. Ship safely
 
@@ -146,7 +146,7 @@ I will rewrite this section once it has been through a real project.
 
 Copy these from this repo into the new project, keep their shape, and replace everything that is about this site:
 
-- `CLAUDE.md`: keep the shape (the one requirement, where things live, rules with reasons) and replace the content.
+- `CLAUDE.md`: the one requirement, where things live, and rules with reasons.
 - `STATUS.md`: phases, each ending in a hand test, and a dated log.
 - `docs/DECISIONS.md`: empty, with its first line saying how to use it.
 - `.claude/skills/write-page/SKILL.md` and `.claude/agents/fact-checker.md`, if the site has writing in it.
