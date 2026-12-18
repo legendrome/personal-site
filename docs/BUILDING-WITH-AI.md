@@ -144,7 +144,7 @@ I will rewrite this section once it has been through a real project.
 
 ## 10. Starting your own
 
-Copy these from this repo and strip out what is specific to me:
+Copy these from this repo into the new project, keep their shape, and replace everything that is about this site:
 
 - `CLAUDE.md`: keep the shape (the one requirement, where things live, rules with reasons) and replace the content.
 - `STATUS.md`: phases, each ending in a hand test, and a dated log.
