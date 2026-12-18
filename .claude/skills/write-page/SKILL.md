@@ -111,3 +111,4 @@ Each came from Sujith's feedback. Add to this list rather than relying on memory
 - Lead with the interesting fact, not the constraint. Warwick opens with the course, not the cost of the alternatives. (2026-11-14)
 - Nothing a professional reader could take literally as an overclaim, such as "national player" for junior club tournaments. (2026-11-14)
 - Pages must work for a professional reader skimming them, as well as for a friend reading closely. (2026-11-11)
+- Do not tell every story with the same formula: set the scene, bring in a problem, "so I...", then a lesson to tie it off. Repeated, it reads as generated and loses the reader. Match the weight to the lesson: a minor one can land abruptly in a line, while a major one deserves room for what not knowing it cost him, why he would do it this way next time, and where it showed up later. (2026-12-18)

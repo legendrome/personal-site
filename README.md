@@ -42,6 +42,7 @@ My home on the internet: who I am, where I have been, what I am building, and wh
 | Preview, check and publish my changes | "Check and publish" in `src/content/README.md` |
 | See why something was built the way it was | `docs/DECISIONS.md` |
 | See what phase the build is in | `STATUS.md` |
+| Learn how this site was built with AI, to start your own | `docs/BUILDING-WITH-AI.md` |
 
 Pushing to `main` publishes the live site. Preview locally first.
 
